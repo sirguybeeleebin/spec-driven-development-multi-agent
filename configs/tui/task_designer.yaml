@@ -1,0 +1,108 @@
+type: component
+children:
+  - goal:
+      type: field
+      widget: text_area
+      required: true
+
+  - participants:
+      type: component
+      multiple: true
+      children:
+        - participant:
+            type: component
+            children:
+              - fqn:
+                  type: field
+                  widget: input
+                  required: true
+
+              - role:
+                  type: field
+                  widget: select
+                  options:
+                    - target
+                    - related
+                  required: true
+
+              - description:
+                  type: field
+                  widget: text_area
+
+              - interface:
+                  type: field
+                  widget: code_editor
+                  language: python
+
+              - definition:
+                  type: field
+                  widget: code_editor
+                  language: python
+
+  - diagrams:
+      type: component
+      multiple: true
+      children:
+        - sequence:
+            type: component
+            children:
+              - definition:
+                  type: field
+                  widget: code_editor
+                  language: mermaid
+
+        - activity:
+            type: component
+            children:
+              - definition:
+                  type: field
+                  widget: code_editor
+                  language: mermaid
+
+  - gherkins:
+      type: component
+      multiple: true
+      children:
+        - scenario:
+            type: component
+            children:
+              - name:
+                  type: field
+                  widget: input
+                  required: true
+
+              - fqn:
+                  type: component
+                  multiple: true
+                  children:
+                    - item:
+                        type: field
+                        widget: input
+                        required: true
+
+              - given:
+                  type: component
+                  multiple: true
+                  children:
+                    - item:
+                        type: field
+                        widget: text_area
+                        required: true
+
+              - when:
+                  type: component
+                  multiple: true
+                  children:
+                    - item:
+                        type: field
+                        widget: text_area
+                        required: true
+
+              - then:
+                  type: component
+                  multiple: true
+                  children:
+                    - item:
+                        type: field
+                        widget: text_area
+                        required: true

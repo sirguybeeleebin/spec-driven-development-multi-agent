@@ -1,0 +1,220 @@
+type: component
+children:
+  - name:
+      type: field
+      widget: input
+      required: true
+
+  - description:
+      type: field
+      widget: text_area
+      required: true
+
+  - context:
+      type: component
+      children:
+        - people:
+            type: component
+            multiple: true
+            children:
+              - person:
+                  type: component
+                  children:
+                    - name:
+                        type: field
+                        widget: input
+                        required: true
+
+                    - description:
+                        type: field
+                        widget: text_area
+
+                    - responsibilities:
+                        type: field
+                        widget: text_area
+
+        - software_systems:
+            type: component
+            multiple: true
+            children:
+              - software_system:
+                  type: component
+                  children:
+                    - name:
+                        type: field
+                        widget: input
+                        required: true
+
+                    - description:
+                        type: field
+                        widget: text_area
+
+                    - kind:
+                        type: field
+                        widget: select
+                        options:
+                          - internal
+                          - external
+                        required: true
+
+                    - technology:
+                        type: field
+                        widget: input
+
+  - containers:
+      type: component
+      multiple: true
+      children:
+        - container:
+            type: component
+            children:
+              - name:
+                  type: field
+                  widget: input
+                  required: true
+
+              - description:
+                  type: field
+                  widget: text_area
+                  required: true
+
+              - technology:
+                  type: field
+                  widget: input
+
+              - type:
+                  type: field
+                  widget: select
+                  options:
+                    - web_application
+                    - mobile_application
+                    - desktop_application
+                    - api
+                    - database
+                    - file_system
+                    - message_broker
+                    - worker
+                    - other
+                  required: true
+
+              - responsibilities:
+                  type: field
+                  widget: text_area
+
+              - interface:
+                  type: field
+                  widget: code_editor
+                  language: text
+
+              - components:
+                  type: component
+                  multiple: true
+                  children:
+                    - component:
+                        type: component
+                        children:
+                          - name:
+                              type: field
+                              widget: input
+                              required: true
+
+                          - description:
+                              type: field
+                              widget: text_area
+                              required: true
+
+                          - technology:
+                              type: field
+                              widget: input
+
+                          - responsibilities:
+                              type: field
+                              widget: text_area
+
+                          - interface:
+                              type: field
+                              widget: code_editor
+                              language: python
+
+  - relationships:
+      type: component
+      multiple: true
+      children:
+        - relationship:
+            type: component
+            children:
+              - source:
+                  type: field
+                  widget: input
+                  required: true
+
+              - target:
+                  type: field
+                  widget: input
+                  required: true
+
+              - description:
+                  type: field
+                  widget: text_area
+                  required: true
+
+              - technology:
+                  type: field
+                  widget: input
+
+              - protocol:
+                  type: field
+                  widget: input
+
+  - diagrams:
+      type: component
+      multiple: true
+      children:
+        - diagram:
+            type: component
+            children:
+              - name:
+                  type: field
+                  widget: input
+                  required: true
+
+              - level:
+                  type: field
+                  widget: select
+                  options:
+                    - system_context
+                    - container
+                    - component
+                  required: true
+
+              - definition:
+                  type: field
+                  widget: code_editor
+                  language: mermaid
+                  required: true
+
+  - decisions:
+      type: component
+      multiple: true
+      children:
+        - decision:
+            type: component
+            children:
+              - title:
+                  type: field
+                  widget: input
+                  required: true
+
+              - context:
+                  type: field
+                  widget: text_area
+                  required: true
+
+              - decision:
+                  type: field
+                  widget: text_area
+                  required: true
+
+              - consequences:
+                  type: field
+                  widget: text_area

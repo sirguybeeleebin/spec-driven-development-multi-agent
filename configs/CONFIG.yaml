@@ -1,0 +1,129 @@
+providers:
+  qwen:
+    base_url: ...
+    api_key: ollama
+    model: ...
+    temperature: 0.8
+    top_p: 0.9
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+    max_tokens: 100
+
+agents:
+  system_designer:
+    provider: qwen
+    max_iterations: 20
+    tools:
+      - load_skill
+    skills:
+      - system-requirements-analysis
+      - nonfunctional-requirements-analysis
+      - system-context-design
+      - system-boundary-design
+      - architecture-style-selection
+      - container-design
+      - component-design
+      - architecture-relationship-design
+      - technology-selection
+      - data-and-state-design
+      - system-security-design
+      - system-integration-design
+      - deployment-architecture-design
+      - architecture-evaluation
+      - system-observability-design
+      - adr-authoring
+      - c4-diagram-design
+      - system-task-decomposition
+      - system-specification-validation
+
+  task_designer:
+    provider: qwen
+    max_iterations: 15
+    tools:
+      - load_skill
+    skills:
+      - task-requirements-analysis
+      - task-goal-design
+      - task-decomposition
+      - task-dependency-design
+      - participant-identification
+      - participant-definition-design
+      - participant-interface-design
+      - sequence-diagram-design
+      - activity-diagram-design
+      - gherkin-scenario-design
+      - task-specification-validation
+
+  researcher:
+    provider: qwen
+    max_iterations: 10
+    tools:
+      - read
+      - bash
+      - load_skill
+    skills:
+      - codebase-research
+      - repository-structure-analysis
+      - code-flow-tracing
+      - dependency-analysis
+      - implementation-impact-analysis
+
+  implementer:
+    provider: qwen
+    max_iterations: 20
+    tools:
+      - read
+      - append
+      - patch
+      - bash
+      - load_skill
+    skills:
+      - implementation-planning
+      - clean-architecture
+      - solid-principles
+      - dependency-injection
+      - python-implementation
+      - type-safety
+      - error-handling
+      - code-refactoring
+      - code-quality
+      - implementation-validation
+
+  tester:
+    provider: qwen
+    max_iterations: 10
+    tools:
+      - read
+      - append
+      - patch
+      - bash
+      - load_skill
+    skills:
+      - testing
+      - test-strategy
+      - unit-testing
+      - integration-testing
+      - contract-testing
+      - pytest-testing
+      - test-fixtures
+      - regression-testing
+      - test-quality
+
+  fixer:
+    provider: qwen
+    max_iterations: 15
+    tools:
+      - read
+      - append
+      - patch
+      - bash
+      - load_skill
+    skills:
+      - failure-diagnosis
+      - root-cause-analysis
+      - debugging
+      - failure-correction
+      - minimal-fix-design
+      - regression-prevention
+      - fix-validation
+

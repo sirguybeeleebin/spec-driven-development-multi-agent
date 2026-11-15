@@ -1,0 +1,112 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# uv
+# Note: uv.lock IS committed by convention (it's the lock file for uv projects)
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checking / linting caches
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+.pyre/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp
+*.log
+*.tmp
+tmp/
+temp/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+*.whl
+*.tar.gz
+
+# Sandbox
+sandbox/
+
+# Lock file
+*.lock
+
+.ssd-agent
+
+*.txt
+
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Build and test artifacts
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# VS Code extension dependencies and build output
+# VS Code extension dependencies and generated files
+cmd/vscode-ext/node_modules/
+cmd/vscode-ext/.vscode-test/
+cmd/vscode-ext/out/
+cmd/vscode-ext/test-out/
+cmd/vscode-ext/tsconfig.tsbuildinfo
+# Other generated files
+*.log
+
