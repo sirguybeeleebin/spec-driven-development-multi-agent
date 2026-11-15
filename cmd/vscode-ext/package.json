@@ -1,0 +1,59 @@
+
+{
+    "name": "sddma",
+    "displayName": "SDDMA",
+    "description": "Specification Driven Development Multi Agent",
+    "version": "0.1.0",
+    "publisher": "sddma",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./dist/extension.js",
+    "scripts": {
+        "compile": "node esbuild.js",
+        "watch": "node esbuild.js --watch"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "@types/vscode": "^1.85.0",
+        "esbuild": "^0.24.0",
+        "typescript": "^5.7.2"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "sddma.showCommands",
+                "title": "SDDMA: Show Commands"
+            },
+            {
+                "command": "sddma.init",
+                "title": "SDDMA: Initialize Project"
+            },
+            {
+                "command": "sddma.createTask",
+                "title": "SDDMA: Create Task"
+            },
+            {
+                "command": "sddma.runTask",
+                "title": "SDDMA: Run Task"
+            },
+            {
+                "command": "sddma.runWorkflow",
+                "title": "SDDMA: Run Workflow"
+            }
+        ],
+        "configuration": {
+            "title": "SDDMA",
+            "properties": {
+                "sddma.socketPath": {
+                    "type": "string",
+                    "default": "/tmp/sddma.sock",
+                    "description": "Path to the SDDMA IPC Unix socket"
+                }
+            }
+        }
+    }
+}

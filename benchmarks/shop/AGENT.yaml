@@ -1,0 +1,79 @@
+agents:
+  researcher:
+    provider:
+      base_url: http://192.168.50.236:8080/v1
+      api_key: none
+      model: Qwen3.8-Flash-Next-IQ3_XXS
+      temperature: 0.6
+      top_p: 0.95
+      presence_penalty: 0.0
+    tools:
+      - read
+    max_iterations: 10
+
+  implementer:
+    provider:
+      base_url: http://192.168.50.236:8080/v1
+      api_key: none
+      model: Qwen3.8-Flash-Next-IQ3_XXS
+      temperature: 0.6
+      top_p: 0.95
+      presence_penalty: 0.0
+    tools:
+      - read
+      - append
+      - patch
+      - load_skill
+    skills:
+      - sqlite-implementing
+      - service-implementing
+      - fastapi-router
+    max_iterations: 10
+
+  tester:
+    provider:
+      base_url: http://192.168.50.236:8080/v1
+      api_key: none
+      model: Qwen3.8-Flash-Next-IQ3_XX
+      temperature: 0.6
+      top_p: 0.95
+      presence_penalty: 0.0
+    tools:
+      - append
+      - load_skill
+      - bash
+      - read
+    skills:
+      - sqlite-testing
+      - testing-with-mocks
+      - fastapi-router-testing
+    max_iterations: 15
+
+  fixer:
+    provider:
+      base_url: http://192.168.50.236:8080/v1
+      api_key: none
+      model: Qwen3.8-Flash-Next-IQ3_XX
+      temperature: 0.6
+      top_p: 0.95
+      presence_penalty: 0.0
+    tools:
+      - bash
+      - read
+      - patch
+      - load_skill
+    skills:
+      - sqlite-implementing
+      - service-implementing
+      - fastapi-router
+    max_iterations: 10
+
+  task_builder:
+    provider:
+      base_url: http://192.168.50.236:8080/v1
+      api_key: none
+      model: Qwen3.8-Flash-Next-IQ3_XX
+      temperature: 0.6
+      top_p: 0.95
+      presence_penalty: 0.0
+    max_iterations: 10
